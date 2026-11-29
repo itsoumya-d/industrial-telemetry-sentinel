@@ -2,6 +2,13 @@
 
 from telemetry_sentinel.engine import AlarmSentinel, DataQualityValidator, compute_oee
 from telemetry_sentinel.models import AlarmEvent, AlarmSeverity, QualityFlag, TagSpec, TelemetrySample
+from telemetry_sentinel.monitor import (
+    DiagnosticInsight,
+    HealthStatus,
+    PipelineReliabilityMonitor,
+    PipelineRunReport,
+    StageProfile,
+)
 from telemetry_sentinel.pipeline import (
     DeadLetterRecord,
     QualityManifest,
@@ -16,9 +23,14 @@ __all__ = [
     "AlarmSentinel",
     "DataQualityValidator",
     "DeadLetterRecord",
+    "DiagnosticInsight",
+    "HealthStatus",
+    "PipelineReliabilityMonitor",
+    "PipelineRunReport",
     "QualityFlag",
     "QualityManifest",
     "ResilientPipelineExecutor",
+    "StageProfile",
     "StagedPartitionBatch",
     "TagSpec",
     "TelemetryBatchPipeline",
