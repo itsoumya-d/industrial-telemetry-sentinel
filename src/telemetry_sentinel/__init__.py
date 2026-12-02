@@ -24,6 +24,14 @@ from telemetry_sentinel.pipeline import (
     StagedPartitionBatch,
     TelemetryBatchPipeline,
 )
+from telemetry_sentinel.verify_repair import (
+    TelemetryCheckResult,
+    TelemetryRepairResult,
+    TelemetryVerificationScore,
+    load_rubric,
+    repair_telemetry_output,
+    verify_telemetry_output,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -48,6 +56,12 @@ __all__ = [
     "StagedPartitionBatch",
     "TagSpec",
     "TelemetryBatchPipeline",
+    "TelemetryCheckResult",
+    "TelemetryRepairResult",
     "TelemetrySample",
+    "TelemetryVerificationScore",
     "compute_oee",
+    "load_rubric",
+    "repair_telemetry_output",
+    "verify_telemetry_output",
 ]

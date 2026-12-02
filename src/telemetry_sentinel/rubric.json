@@ -1,0 +1,37 @@
+{
+  "rubric_name": "telemetry_sentinel_rubric",
+  "threshold": 80,
+  "max_rounds": 3,
+  "checks": [
+    {
+      "name": "required_envelope",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Envelope includes non-empty gateway_id, status ('ONLINE'/'DEGRADED'/'OFFLINE'), and non-empty readings list."
+    },
+    {
+      "name": "tag_formatting",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Every reading has trimmed tag_id/device_id free of control chars and collapsed whitespace."
+    },
+    {
+      "name": "timestamp_iso_utc",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Every reading timestamp uses canonical ISO-8601 UTC notation (ending with 'Z')."
+    },
+    {
+      "name": "value_bounds",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Numeric readings stay within [min_valid, max_valid] bounds when declared."
+    },
+    {
+      "name": "protocol_catalog",
+      "weight": 20,
+      "mechanical": false,
+      "description": "Reading protocol belongs to supported telemetry adapters (OEM_CLOUD_REST, GATEWAY_MODBUS_MQTT, OPC_UA, BACNET_IP)."
+    }
+  ]
+}
