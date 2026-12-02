@@ -108,6 +108,41 @@ for sample in result.accepted_samples:
 
 - Normalization handles in-process transformations; direct edge protocol listeners (Modbus RTU over RS-485, BACnet IP polling) require local gateway daemons.
 
+## Verify-and-Repair Telemetry Loop
+
+Scores OT telemetry envelopes against `src/telemetry_sentinel/rubric.json` (pass threshold **80 / 100**), mechanically normalizes formatting, UTC timestamps, default gateway status, and declared physical bounds for at most **3 rounds** into a JSONL audit ledger, and leaves non-mechanical faults untouched for human review.
+
+| Check | Weight | Threshold / Pass Rule | Mechanical Repair |
+| :--- | :---: | :--- | :--- |
+| `required_envelope` | 20 | Non-empty `gateway_id`, `status`, `readings` | Defaults missing `status` to `"ONLINE"` |
+| `tag_formatting` | 20 | Trimmed clean ASCII `tag_id` | Strips control characters & collapses whitespace |
+| `timestamp_iso_utc` | 20 | Canonical UTC `YYYY-MM-DDTHH:MM:SSZ` | Normalizes ISO offsets / space separators |
+| `value_bounds` | 20 | Numeric `value` inside `[min_valid, max_valid]` | Clamps spikes to declared bounds |
+| `protocol_catalog` | 20 | Known protocol (`OEM_CLOUD_REST`, `GATEWAY_MODBUS_MQTT`, `OPC_UA`, `BACNET_IP`) | Non-mechanical: reported only |
+
+### Before / After Example
+
+```python
+from telemetry_sentinel import repair_telemetry_output, verify_telemetry_output
+
+broken = {
+    "gateway_id": "bldg-gw-02",
+    "readings": [{
+        "tag_id": "  battery   soc\x07 ",
+        "protocol": "GATEWAY_MODBUS_MQTT",
+        "timestamp": "2026-11-30 10:00:00z",
+        "value": 115.0,
+        "min_valid": 0.0,
+        "max_valid": 100.0,
+    }],
+}
+before = verify_telemetry_output(broken)
+# before.score == 20, before.passed == False
+
+res = repair_telemetry_output(broken, ledger_path="./repair_ledger.jsonl")
+# res.initial_score == 20, res.final_score == 100, res.passed == True
+```
+
 ## Run Locally
 
 ```bash
