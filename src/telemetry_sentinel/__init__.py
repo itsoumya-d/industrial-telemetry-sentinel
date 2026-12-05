@@ -10,6 +10,15 @@ from telemetry_sentinel.connector import (
 )
 from telemetry_sentinel.engine import AlarmSentinel, DataQualityValidator, compute_oee
 from telemetry_sentinel.models import AlarmEvent, AlarmSeverity, QualityFlag, TagSpec, TelemetrySample
+from telemetry_sentinel.optimizer import (
+    BatchOptimizationReport,
+    ForecastResult,
+    OperatingEnvelope,
+    OperationalSetpointOptimizer,
+    OptimizationRecommendation,
+    OptimizerError,
+    load_telemetry_feed,
+)
 from telemetry_sentinel.monitor import (
     DiagnosticInsight,
     HealthStatus,
@@ -37,14 +46,20 @@ __all__ = [
     "AlarmEvent",
     "AlarmSeverity",
     "AlarmSentinel",
+    "BatchOptimizationReport",
     "BuildingGatewayConnector",
     "DataQualityValidator",
     "DeadLetterRecord",
     "DeviceType",
     "DiagnosticInsight",
+    "ForecastResult",
     "GatewayConnectionState",
     "HealthStatus",
     "IngestBatchResult",
+    "OperatingEnvelope",
+    "OperationalSetpointOptimizer",
+    "OptimizationRecommendation",
+    "OptimizerError",
     "PipelineReliabilityMonitor",
     "PipelineRunReport",
     "ProtocolType",
@@ -62,6 +77,7 @@ __all__ = [
     "TelemetryVerificationScore",
     "compute_oee",
     "load_rubric",
+    "load_telemetry_feed",
     "repair_telemetry_output",
     "verify_telemetry_output",
 ]

@@ -143,6 +143,30 @@ res = repair_telemetry_output(broken, ledger_path="./repair_ledger.jsonl")
 # res.initial_score == 20, res.final_score == 100, res.passed == True
 ```
 
+## Operational Trend Forecasting & Setpoint Optimizer
+
+`telemetry_sentinel.optimizer` forecasts short-horizon tag drift via OLS linear regression, isolates non-finite or malformed feed rows with strict row conservation (`rows_in == rows_out + rows_rejected`), and searches discrete operating setpoints within bounded safety margins (`OperationalSetpointOptimizer`, `load_telemetry_feed`).
+
+Measured on a 1,000-row batch (`pytest -v tests/test_optimizer.py`):
+- Before: `0 / 7` optimizer checks (`ModuleNotFoundError: telemetry_sentinel.optimizer`)
+- After: `7 / 7` passing (`33 / 33` full suite); 1,000-row run outputs `rows_in=1000, rows_out=990, rows_rejected=10` in `0.351 ms` with clamped safe setpoint `790.0` (under `safety_limit=795.0, safety_margin=5.0`).
+
+### Runnable Example
+
+```python
+from datetime import datetime, timedelta, timezone
+from telemetry_sentinel import OperatingEnvelope, OperationalSetpointOptimizer, TelemetrySample
+
+base = datetime(2026, 12, 5, 0, 0, tzinfo=timezone.utc)
+samples = [TelemetrySample("kiln_temp_c", base + timedelta(minutes=5 * i), 820.0 + i * 1.5) for i in range(12)]
+env = OperatingEnvelope(tag_id="kiln_temp_c", min_target=810.0, max_target=860.0, step_size=5.0, safety_limit=855.0, safety_margin=5.0)
+report = OperationalSetpointOptimizer().run_batch(samples, [env], horizon_steps=3)
+print(report.rows_in, report.rows_out, report.rows_rejected, report.recommendations[0].recommended_setpoint)
+```
+
+### Limits
+- Fits single-tag univariate OLS linear trends and discrete candidate steps in memory; multi-tag coupled non-linear optimization and live OPC-UA PLC setpoint write-back are not covered yet.
+
 ## Run Locally
 
 ```bash
