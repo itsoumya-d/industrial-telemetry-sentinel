@@ -167,6 +167,25 @@ print(report.rows_in, report.rows_out, report.rows_rejected, report.recommendati
 ### Limits
 - Fits single-tag univariate OLS linear trends and discrete candidate steps in memory; multi-tag coupled non-linear optimization and live OPC-UA PLC setpoint write-back are not covered yet.
 
+## Post-Mortem Synthetic Checks & Guardrail Engine
+
+`telemetry_sentinel.postmortem_guardrails` (`PostmortemGuardrailEngine`, `GuardrailPolicy`, `IncidentRecord`) turns blameless post-mortem root causes into repeatable automated guardrails covering latency SLOs, error budgets, FinOps token budgets, IAM least-privilege roles (`roles/owner`, `roles/editor`, wildcards rejected), `sm://` Secret Manager references, and synthetic probe health checks with deterministic SHA-256 audit digests.
+
+Measured with `PYTHONPATH=src python3 -m telemetry_sentinel.postmortem_guardrails` and `pytest -v tests/test_postmortem_guardrails.py`:
+- Before: `0 / 7` post-mortem guardrail checks (`ModuleNotFoundError: telemetry_sentinel.postmortem_guardrails`).
+- After: `7 / 7` tests passing (`40 / 40` full suite in `0.17s`); single-command CLI outputs `incidents_in=1` (`passed_count=1`, `blocked_count=0`) in `0.053 ms` with exit code `0`.
+
+```python
+from telemetry_sentinel import IncidentRecord, PostmortemGuardrailEngine, RootCauseCategory
+
+inc = IncidentRecord("INC-1", "pricing-api", RootCauseCategory.LATENCY_SLO_BREACH, 145.0, 0.1, 40.0, 18.0, ["roles/run.invoker"], {"API_KEY": "sm://projects/p/secrets/k"})
+report = PostmortemGuardrailEngine().evaluate_batch([inc])
+print(report.incidents_in, report.passed_count, report.blocked_count)
+```
+
+### Limits
+- Evaluates in-memory policy bounds, secret-reference formats, IAM role lists, and injectable probe callbacks rather than calling cloud IAM or Terraform APIs directly.
+
 ## Run Locally
 
 ```bash
