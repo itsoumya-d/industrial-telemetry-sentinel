@@ -192,3 +192,22 @@ print(report.incidents_in, report.passed_count, report.blocked_count)
 python3 -m pip install -e ".[dev]"
 pytest
 ```
+
+## Use it from an agent
+
+Install the `telemetry-ops` skill for Claude Code, Codex, or Cursor:
+
+```bash
+git clone https://github.com/itsoumya-d/industrial-telemetry-sentinel.git
+cd industrial-telemetry-sentinel && python3 -m pip install -e ".[dev]"
+cp -r skills/telemetry-ops ~/.claude/skills/telemetry-ops
+```
+
+First prompt to give your agent: `Run the telemetry-ops skill on skills/telemetry-ops/fixtures/gateway_batch.json and feed_samples.json, stopping before any file changes.`
+
+Measured with `PYTHONPATH=src pytest -v tests/test_agent_skill.py` and `PYTHONPATH=src python3 -m telemetry_sentinel.cli optimize --input skills/telemetry-ops/fixtures/feed_samples.json`:
+- Before (`telemetry_sentinel.cli` and `skills/telemetry-ops` absent): `0 / 6` skill steps runnable (`No module named telemetry_sentinel.cli`), `0 / 6` tests passing.
+- After: `6 / 6` skill steps verified (`6 / 6` tests passing), gateway fixture repaired `20 -> 100` only after `--approve`, and `rows_in=12 == rows_out=10 + rows_rejected=2` conserved in `0.043 ms`.
+
+Limits: `cli.py` reads local JSON batch fixtures cleanly rather than polling live MQTT/OPC-UA broker sockets directly.
+

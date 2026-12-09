@@ -1,0 +1,14 @@
+{
+  "gateway_id": "heat-gw-01",
+  "status": "ONLINE_OK",
+  "readings": [
+    {
+      "tag_id": "  flow_temp_c  ",
+      "timestamp": "2026-12-08 10:00:00",
+      "value": 98.0,
+      "protocol": "GATEWAY_MODBUS_MQTT",
+      "min_valid": 15.0,
+      "max_valid": 85.0
+    }
+  ]
+}
