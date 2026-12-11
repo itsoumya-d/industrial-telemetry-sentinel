@@ -8,6 +8,7 @@ import sys
 from typing import Any, Dict, Optional, Sequence
 
 from telemetry_sentinel.optimizer import OperatingEnvelope, OperationalSetpointOptimizer, OptimizerError, load_telemetry_feed
+from telemetry_sentinel.simulation_bridge import benchmark_simulation_bridge
 from telemetry_sentinel.verify_repair import repair_telemetry_output, verify_telemetry_output
 
 
@@ -91,6 +92,12 @@ def cmd_optimize(input_path: str, horizon_steps: int) -> int:
     return 0
 
 
+def cmd_sim_eval() -> int:
+    b = benchmark_simulation_bridge()
+    print(json.dumps(b.__dict__, indent=2))
+    return 0 if b.rows_in == b.rows_out + b.rows_rejected == 500 else 1
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="CLI entrypoint for industrial-telemetry-sentinel agent skills.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -104,6 +111,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_opt = sub.add_parser("optimize", help="Run trend forecast and safe setpoint optimization")
     p_opt.add_argument("--input", required=True)
     p_opt.add_argument("--horizon-steps", type=int, default=3)
+    sub.add_parser("sim-eval", help="Run 500-case simulation adapter bridge benchmark")
 
     args = parser.parse_args(list(argv) if argv is not None else None)
     try:
@@ -113,6 +121,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return cmd_repair(args.input, args.approve, args.output, args.ledger)
         if args.command == "optimize":
             return cmd_optimize(args.input, args.horizon_steps)
+        if args.command == "sim-eval":
+            return cmd_sim_eval()
         return 1
     except Exception as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

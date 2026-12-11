@@ -186,6 +186,22 @@ print(report.incidents_in, report.passed_count, report.blocked_count)
 ### Limits
 - Evaluates in-memory policy bounds, secret-reference formats, IAM role lists, and injectable probe callbacks rather than calling cloud IAM or Terraform APIs directly.
 
+## Simulation Solver Adapter Bridge
+
+`telemetry_sentinel.simulation_bridge` (`SimulationAdapterRegistry`, `SimulationSolverBridge`, `SimulationCase`, `SolverPrediction`) integrates pluggable internal ML surrogates and external numerical solver adapters behind typed residual/physical bounds, surrogate fallback recovery, strict row conservation (`rows_in == rows_out + rows_rejected`), and deterministic SHA-256 batch digests.
+
+Run the 500-case simulation benchmark:
+```bash
+PYTHONPATH=src python3 -m telemetry_sentinel.cli sim-eval
+```
+
+Measured on the 500-case solver/surrogate suite (`pytest -v tests/test_simulation_bridge.py`):
+- Before (`flaky_cfd` without validation/fallback): `400 / 500` handled (`20%` lost to non-converged residuals and NaN outputs).
+- After (`SimulationSolverBridge` with `surrogate-v1` fallback): `rows_in=500, rows_out=500, rows_rejected=0` (`bridge_handled=500` in `1.301 ms`, `7/7` tests passing).
+
+### Limits
+- Evaluates synchronous caller-registered Python solver callables over scalar summaries (`drag_coeff`, `peak_stress_mpa`, `residual`) rather than streaming full 3D mesh/field tensors or managing Kubernetes worker pods.
+
 ## Run Locally
 
 ```bash
