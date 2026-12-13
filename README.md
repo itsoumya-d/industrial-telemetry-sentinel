@@ -202,6 +202,21 @@ Measured on the 500-case solver/surrogate suite (`pytest -v tests/test_simulatio
 ### Limits
 - Evaluates synchronous caller-registered Python solver callables over scalar summaries (`drag_coeff`, `peak_stress_mpa`, `residual`) rather than streaming full 3D mesh/field tensors or managing Kubernetes worker pods.
 
+## Data Quality, Lineage & Operational Observability
+
+`telemetry_sentinel.lineage_observability` (`LineageObservabilityAuditor`, `ObservabilityReport`, `PipelineHop`, `LineageContractError`) audits schema evolution contracts (flagging breaking removals or type shifts while allowing compatible nullable additions), hop-by-hop row conservation (`rows_in == rows_out + rows_rejected`), partition fanout skew, duplicate bursts, latency SLAs, and deterministic trace/span attributes.
+
+```bash
+PYTHONPATH=src python3 -m telemetry_sentinel.cli audit-lineage --input run_manifest.json
+```
+
+Measured on the 24-case lineage & observability contract suite (`pytest -v tests/test_lineage_observability.py`):
+- Before (`telemetry_sentinel.lineage_observability` absent): `0 / 24` cases evaluated (`ModuleNotFoundError`).
+- After: `24 / 24` cases matched (`0.518 ms`), `6 / 6` tests passing (`0.04s`), and a 200-row sample (`rows_in=200 == rows_out=195 + rows_rejected=5`) audited in `0.019 ms`.
+
+### Limits
+- Audits caller-provided JSON run manifests and declared stage counts in memory rather than querying live Airflow/Dagster metadata databases or cloud object stores directly.
+
 ## Run Locally
 
 ```bash

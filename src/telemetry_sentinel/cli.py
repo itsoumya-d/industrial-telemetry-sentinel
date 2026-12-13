@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from typing import Any, Dict, Optional, Sequence
 
+from telemetry_sentinel.lineage_observability import LineageObservabilityAuditor, evaluate_lineage_suite
 from telemetry_sentinel.optimizer import OperatingEnvelope, OperationalSetpointOptimizer, OptimizerError, load_telemetry_feed
 from telemetry_sentinel.simulation_bridge import benchmark_simulation_bridge
 from telemetry_sentinel.verify_repair import repair_telemetry_output, verify_telemetry_output
@@ -98,6 +99,25 @@ def cmd_sim_eval() -> int:
     return 0 if b.rows_in == b.rows_out + b.rows_rejected == 500 else 1
 
 
+def cmd_audit_lineage(input_path: str) -> int:
+    payload = _load_json(input_path)
+    report = LineageObservabilityAuditor().audit_run(payload)
+    print(json.dumps({
+        "run_id": report.run_id,
+        "status": report.status,
+        "quality_score": report.quality_score,
+        "rows_in": report.rows_in,
+        "rows_out": report.rows_out,
+        "rows_rejected": report.rows_rejected,
+        "trace_id": report.trace_id,
+        "schema_drifts": report.schema_drifts,
+        "lineage_edges": report.lineage_edges,
+        "violations": [{"code": v.code, "hop_id": v.hop_id, "detail": v.detail} for v in report.violations],
+        "elapsed_ms": round(report.elapsed_ms, 3),
+    }, indent=2))
+    return 0 if report.status == "HEALTHY" else 2
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="CLI entrypoint for industrial-telemetry-sentinel agent skills.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -112,6 +132,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_opt.add_argument("--input", required=True)
     p_opt.add_argument("--horizon-steps", type=int, default=3)
     sub.add_parser("sim-eval", help="Run 500-case simulation adapter bridge benchmark")
+    p_lin = sub.add_parser("audit-lineage", help="Audit telemetry data contracts, hop lineage conservation, and observability")
+    p_lin.add_argument("--input", required=True)
 
     args = parser.parse_args(list(argv) if argv is not None else None)
     try:
@@ -123,6 +145,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return cmd_optimize(args.input, args.horizon_steps)
         if args.command == "sim-eval":
             return cmd_sim_eval()
+        if args.command == "audit-lineage":
+            return cmd_audit_lineage(args.input)
         return 1
     except Exception as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

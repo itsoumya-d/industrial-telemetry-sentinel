@@ -9,6 +9,15 @@ from telemetry_sentinel.connector import (
     RawDeviceReading,
 )
 from telemetry_sentinel.engine import AlarmSentinel, DataQualityValidator, compute_oee
+from telemetry_sentinel.lineage_observability import (
+    ContractField,
+    LineageContractError,
+    LineageObservabilityAuditor,
+    ObservabilityReport,
+    PipelineHop,
+    SchemaViolation,
+    evaluate_lineage_suite,
+)
 from telemetry_sentinel.models import AlarmEvent, AlarmSeverity, QualityFlag, TagSpec, TelemetrySample
 from telemetry_sentinel.optimizer import (
     BatchOptimizationReport,
@@ -69,6 +78,7 @@ __all__ = [
     "AlarmSentinel",
     "BatchOptimizationReport",
     "BuildingGatewayConnector",
+    "ContractField",
     "DataQualityValidator",
     "DeadLetterRecord",
     "DeviceType",
@@ -82,10 +92,14 @@ __all__ = [
     "IncidentGuardrailOutcome",
     "IncidentRecord",
     "IngestBatchResult",
+    "LineageContractError",
+    "LineageObservabilityAuditor",
+    "ObservabilityReport",
     "OperatingEnvelope",
     "OperationalSetpointOptimizer",
     "OptimizationRecommendation",
     "OptimizerError",
+    "PipelineHop",
     "PipelineReliabilityMonitor",
     "PipelineRunReport",
     "PostmortemGuardrailEngine",
@@ -95,6 +109,7 @@ __all__ = [
     "RawDeviceReading",
     "ResilientPipelineExecutor",
     "RootCauseCategory",
+    "SchemaViolation",
     "SimulationAdapterRegistry",
     "SimulationBatchReport",
     "SimulationBenchmarkSummary",
@@ -114,6 +129,7 @@ __all__ = [
     "benchmark_simulation_bridge",
     "compute_oee",
     "default_surrogate_solver",
+    "evaluate_lineage_suite",
     "load_rubric",
     "load_telemetry_feed",
     "repair_telemetry_output",
