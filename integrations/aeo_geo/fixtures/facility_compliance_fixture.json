@@ -1,0 +1,37 @@
+{
+  "telemetry": {
+    "gateway_id": "dc-rack-gw-01",
+    "status": "ONLINE",
+    "readings": [
+      {
+        "tag_id": "coolant_supply_temp_c",
+        "timestamp": "2026-12-16T08:00:00Z",
+        "value": 32.5,
+        "protocol": "GATEWAY_MODBUS_MQTT",
+        "min_valid": 15.0,
+        "max_valid": 55.0
+      }
+    ]
+  },
+  "website_url": "https://grid-ops.example.com",
+  "domain": "grid-ops.example.com",
+  "platform": "Gemini",
+  "queries": [
+    "ai factory liquid cooling efficiency metrics",
+    "industrial telemetry quality sla disclosures"
+  ],
+  "judged_cases": [
+    { "case_id": "g01-both-healthy", "telemetry_passed": true, "citation_found": 2, "total_queries": 2, "expected_release_approved": true },
+    { "case_id": "g02-exact-half-threshold", "telemetry_passed": true, "citation_found": 1, "total_queries": 2, "expected_release_approved": true },
+    { "case_id": "g03-low-citation-ratio", "telemetry_passed": true, "citation_found": 1, "total_queries": 3, "expected_release_approved": false },
+    { "case_id": "g04-zero-citations", "telemetry_passed": true, "citation_found": 0, "total_queries": 2, "expected_release_approved": false },
+    { "case_id": "g05-one-of-four", "telemetry_passed": true, "citation_found": 1, "total_queries": 4, "expected_release_approved": false },
+    { "case_id": "g06-no-queries-evaluated", "telemetry_passed": true, "citation_found": 0, "total_queries": 0, "expected_release_approved": false },
+    { "case_id": "g07-telemetry-fail-high-citations", "telemetry_passed": false, "citation_found": 2, "total_queries": 2, "expected_release_approved": false },
+    { "case_id": "g08-both-fail", "telemetry_passed": false, "citation_found": 0, "total_queries": 2, "expected_release_approved": false },
+    { "case_id": "g09-two-of-five", "telemetry_passed": true, "citation_found": 2, "total_queries": 5, "expected_release_approved": false },
+    { "case_id": "g10-one-of-five", "telemetry_passed": true, "citation_found": 1, "total_queries": 5, "expected_release_approved": false },
+    { "case_id": "g11-telemetry-fail-half", "telemetry_passed": false, "citation_found": 1, "total_queries": 2, "expected_release_approved": false },
+    { "case_id": "g12-full-citations", "telemetry_passed": true, "citation_found": 3, "total_queries": 3, "expected_release_approved": true }
+  ]
+}

@@ -242,3 +242,9 @@ Measured with `PYTHONPATH=src pytest -v tests/test_agent_skill.py` and `PYTHONPA
 
 Limits: `cli.py` reads local JSON batch fixtures cleanly rather than polling live MQTT/OPC-UA broker sockets directly.
 
+## AEO/GEO Disclosure Gate (`aeo_geo`)
+
+Together, `industrial-telemetry-sentinel` and `aeo_geo` block operational disclosure releases unless both telemetry rubric verification (`verify_telemetry_output`) and `aeo_geo` `/api/ai-audit` citation checks pass (`baseline=6/12 -> combined=12/12` via `pytest -v tests/test_aeo_geo_integration.py`).
+Run: `PYTHONPATH=src python3 integrations/aeo_geo/example.py --aeo-geo-url http://127.0.0.1:3000` (see [`integrations/aeo_geo/README.md`](integrations/aeo_geo/README.md)).
+Limits: offline pytest integration executes a local stdlib `/api/ai-audit` stub rather than live external Gemini requests.
+
