@@ -71,6 +71,19 @@ from telemetry_sentinel.verify_repair import (
     repair_telemetry_output,
     verify_telemetry_output,
 )
+from telemetry_sentinel.ai_platform_monitor import (
+    AiApplicationMonitor,
+    AppEvaluationOutcome,
+    AppMonitoringError,
+    AppSchemaVersion,
+    DeployedAppTelemetry,
+    DeploymentVerdict,
+    MonitoringPolicy,
+    PlatformMonitorReport,
+    SchemaFieldSpec,
+    SchemaRegistry,
+    evaluate_ai_platform_suite,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -134,4 +147,15 @@ __all__ = [
     "load_telemetry_feed",
     "repair_telemetry_output",
     "verify_telemetry_output",
+    "AiApplicationMonitor",
+    "AppEvaluationOutcome",
+    "AppMonitoringError",
+    "AppSchemaVersion",
+    "DeployedAppTelemetry",
+    "DeploymentVerdict",
+    "MonitoringPolicy",
+    "PlatformMonitorReport",
+    "SchemaFieldSpec",
+    "SchemaRegistry",
+    "evaluate_ai_platform_suite",
 ]

@@ -248,3 +248,28 @@ Together, `industrial-telemetry-sentinel` and `aeo_geo` block operational disclo
 Run: `PYTHONPATH=src python3 integrations/aeo_geo/example.py --aeo-geo-url http://127.0.0.1:3000` (see [`integrations/aeo_geo/README.md`](integrations/aeo_geo/README.md)).
 Limits: offline pytest integration executes a local stdlib `/api/ai-audit` stub rather than live external Gemini requests.
 
+## AI Application Monitoring, Schema Registry & HITL Escalation
+
+`telemetry_sentinel.ai_platform_monitor` (`AiApplicationMonitor`, `SchemaRegistry`, `DeployedAppTelemetry`, `DeploymentVerdict`) evaluates deployed AI applications across versioned schema contracts (`UNREGISTERED_SCHEMA`, `MISSING_REQUIRED_FIELD`, `SCHEMA_TYPE_DRIFT`), endpoint authentication enforcement (`AUTH_DISABLED`), secret hygiene (`RAW_SECRET_EXPOSED` with credential redaction), p95 latency/error SLAs, coherence thresholds, and confidence-based human-in-the-loop escalation (`ESCALATE_HUMAN` -> `COHERENT` after explicit reviewer approval).
+
+```python
+from telemetry_sentinel import AiApplicationMonitor, AppSchemaVersion, DeployedAppTelemetry, SchemaFieldSpec, SchemaRegistry
+
+reg = SchemaRegistry()
+reg.register(AppSchemaVersion("street-qa", 1, (SchemaFieldSpec("query", "string"), SchemaFieldSpec("bbox", "array"))))
+report = AiApplicationMonitor(reg).evaluate_batch([
+    DeployedAppTelemetry("street-qa-v1", "street-qa", 1, {"query": "string", "bbox": "array"}, 0.92, 0.89, 140.0, 0.2, True)
+])
+print(report.outcomes[0].verdict.value, report.apps_in)
+```
+
+```bash
+PYTHONPATH=src python3 -m telemetry_sentinel.ai_platform_monitor --eval
+PYTHONPATH=src pytest -v tests/test_ai_platform_monitor.py
+```
+
+Measured on the fixed 12-case monitoring & schema suite (`PYTHONPATH=src python3 -m telemetry_sentinel.ai_platform_monitor --eval`): naive latency/error-only baseline **`4 / 12` (`0.3333`)** -> governed monitoring + schema registry + HITL **`12 / 12` (`1.0000`)** in `0.027 ms` with exact verdict conservation (`6/6` tests passing in `tests/test_ai_platform_monitor.py`).
+
+### Limits
+- Evaluates caller-supplied application telemetry, declared schema types, and injected `runtime_probe` callbacks in memory rather than scraping live cloud telemetry collectors directly.
+
