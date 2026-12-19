@@ -84,6 +84,18 @@ from telemetry_sentinel.ai_platform_monitor import (
     SchemaRegistry,
     evaluate_ai_platform_suite,
 )
+from telemetry_sentinel.data_platform_governance import (
+    DataDomainAsset,
+    IntegrationInterface,
+    PlatformFinOpsSpend,
+    PlatformGovernanceConfigError,
+    PlatformGovernancePolicy,
+    PlatformHealthProbeProtocol,
+    PlatformTelemetryProbeError,
+    PortfolioAuditReport,
+    audit_data_platform_portfolio,
+    evaluate_data_platform_governance_suite,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -158,4 +170,14 @@ __all__ = [
     "SchemaFieldSpec",
     "SchemaRegistry",
     "evaluate_ai_platform_suite",
+    "DataDomainAsset",
+    "IntegrationInterface",
+    "PlatformFinOpsSpend",
+    "PlatformGovernanceConfigError",
+    "PlatformGovernancePolicy",
+    "PlatformHealthProbeProtocol",
+    "PlatformTelemetryProbeError",
+    "PortfolioAuditReport",
+    "audit_data_platform_portfolio",
+    "evaluate_data_platform_governance_suite",
 ]
