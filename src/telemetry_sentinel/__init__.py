@@ -96,6 +96,19 @@ from telemetry_sentinel.data_platform_governance import (
     audit_data_platform_portfolio,
     evaluate_data_platform_governance_suite,
 )
+from telemetry_sentinel.daq_interlock_stream import (
+    ChannelInterlockDecision,
+    DaqChannelSpec,
+    DaqConfigError,
+    DaqFrame,
+    DaqFrameStatus,
+    DaqInterlockMonitor,
+    InterlockState,
+    RunTelemetryReport,
+    SimulationChannelBaseline,
+    SimulationDriftResult,
+    format_influx_line_protocol,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -180,4 +193,15 @@ __all__ = [
     "PortfolioAuditReport",
     "audit_data_platform_portfolio",
     "evaluate_data_platform_governance_suite",
+    "ChannelInterlockDecision",
+    "DaqChannelSpec",
+    "DaqConfigError",
+    "DaqFrame",
+    "DaqFrameStatus",
+    "DaqInterlockMonitor",
+    "InterlockState",
+    "RunTelemetryReport",
+    "SimulationChannelBaseline",
+    "SimulationDriftResult",
+    "format_influx_line_protocol",
 ]
