@@ -109,6 +109,17 @@ from telemetry_sentinel.daq_interlock_stream import (
     SimulationDriftResult,
     format_influx_line_protocol,
 )
+from telemetry_sentinel.spectral_quant_stream import (
+    IonScanReading,
+    QuantifiedRecord,
+    ReagentKineticSpec,
+    SpectralBatchSummary,
+    SpectralConfigError,
+    SpectralQcFlag,
+    SpectralQuantEngine,
+    correct_dead_time,
+    verify_audit_chain,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -204,4 +215,13 @@ __all__ = [
     "SimulationChannelBaseline",
     "SimulationDriftResult",
     "format_influx_line_protocol",
+    "IonScanReading",
+    "QuantifiedRecord",
+    "ReagentKineticSpec",
+    "SpectralBatchSummary",
+    "SpectralConfigError",
+    "SpectralQcFlag",
+    "SpectralQuantEngine",
+    "correct_dead_time",
+    "verify_audit_chain",
 ]
