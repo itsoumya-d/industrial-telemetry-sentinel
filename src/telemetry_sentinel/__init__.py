@@ -120,6 +120,21 @@ from telemetry_sentinel.spectral_quant_stream import (
     correct_dead_time,
     verify_audit_chain,
 )
+from telemetry_sentinel.isa88_batch_reconciler import (
+    BatchAuditEntry,
+    BatchError,
+    BatchPhaseState,
+    BatchReleaseSummary,
+    Isa88BatchReconciler,
+    MassBalanceResult,
+    ParameterCheck,
+    PhaseEvent,
+    SetpointSpec,
+    ToleranceStatus,
+    evaluate_setpoints,
+    reconcile_mass_balance,
+    verify_batch_chain,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -224,4 +239,17 @@ __all__ = [
     "SpectralQuantEngine",
     "correct_dead_time",
     "verify_audit_chain",
+    "BatchAuditEntry",
+    "BatchError",
+    "BatchPhaseState",
+    "BatchReleaseSummary",
+    "Isa88BatchReconciler",
+    "MassBalanceResult",
+    "ParameterCheck",
+    "PhaseEvent",
+    "SetpointSpec",
+    "ToleranceStatus",
+    "evaluate_setpoints",
+    "reconcile_mass_balance",
+    "verify_batch_chain",
 ]
