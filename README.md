@@ -289,4 +289,12 @@ Measured on the 10-case failure suite (`PYTHONPATH=src python3 -m telemetry_sent
 ### Limits
 - In-memory single-process window; does not persist buffer state across restarts or connect directly to Kafka/MQTT/OPC-UA brokers.
 
+## Native core (Rust)
 
+`rust/evaluate_aeo_telemetry_suite` is the Rust version of `evaluate_aeo_telemetry_suite` in `integrations/aeo_geo/adapter.py`. It evaluates telemetry-only release gating against combined telemetry and citation-ratio gating with typed structs, checked `i64` arithmetic, and `#![forbid(unsafe_code)]`.
+
+Why native: A small pure-stdlib core enforces compile-time types on suite inputs, rejects non-finite thresholds and integer overflow explicitly, and provides a dependency-free gate implementation verified against Python parity fixtures.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_aeo_telemetry_suite.json`, which `scripts/native_fixtures.py` writes by running the original.
