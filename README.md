@@ -273,3 +273,20 @@ Measured on the fixed 12-case monitoring & schema suite (`PYTHONPATH=src python3
 ### Limits
 - Evaluates caller-supplied application telemetry, declared schema types, and injected `runtime_probe` callbacks in memory rather than scraping live cloud telemetry collectors directly.
 
+## Bounded-Memory Watermarked Ingest Window
+
+`telemetry_sentinel.bounded_ingest_window` (`BoundedIngestWindow`, `WindowPolicy`, `StreamReading`) enforces a hard buffer cap (`max_buffer_size`) on high-rate sensor streams while classifying garbage/non-finite/out-of-range frames, late readings past the watermark (`allowed_lateness_ms`), duplicate `(sensor_id, ts_ms)` keys, silent devices (`silence_timeout_ms`), overflow evictions, and sink flush failures with actionable operator messages and exact count conservation (`received == accepted + dropped_garbage + dropped_late + dropped_duplicate`, `accepted == flushed + buffered + dropped_overflow`).
+
+```bash
+PYTHONPATH=src python3 -m telemetry_sentinel.bounded_ingest_window --eval
+PYTHONPATH=src pytest -v tests/test_bounded_ingest_window.py
+```
+
+Measured on the 10-case failure suite (`PYTHONPATH=src python3 -m telemetry_sentinel.bounded_ingest_window --eval`):
+- Before (naive unbounded list baseline / module absent): `0 / 10` failure cases handled.
+- After (`BoundedIngestWindow`): `10 / 10` failure cases handled with conservation verified (`conservation_ok: true`, `0.352 ms`).
+
+### Limits
+- In-memory single-process window; does not persist buffer state across restarts or connect directly to Kafka/MQTT/OPC-UA brokers.
+
+
