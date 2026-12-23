@@ -135,6 +135,18 @@ from telemetry_sentinel.isa88_batch_reconciler import (
     reconcile_mass_balance,
     verify_batch_chain,
 )
+from telemetry_sentinel.bounded_ingest_window import (
+    BoundedIngestWindow,
+    FlushResult,
+    IngestConfigError,
+    IngestOutcome,
+    IngestStatus,
+    SilenceAlert,
+    StreamReading,
+    WindowPolicy,
+    WindowStats,
+    evaluate_window_suite,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -252,4 +264,14 @@ __all__ = [
     "evaluate_setpoints",
     "reconcile_mass_balance",
     "verify_batch_chain",
+    "BoundedIngestWindow",
+    "FlushResult",
+    "IngestConfigError",
+    "IngestOutcome",
+    "IngestStatus",
+    "SilenceAlert",
+    "StreamReading",
+    "WindowPolicy",
+    "WindowStats",
+    "evaluate_window_suite",
 ]
