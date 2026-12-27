@@ -1,0 +1,30 @@
+{
+  "telemetry": {
+    "gateway_id": "uk-obs-gw-01",
+    "status": "ONLINE",
+    "readings": [
+      {
+        "tag_id": "uk-obs-gw-01.collector.latency_ms",
+        "value": 18.4,
+        "min_valid": 0.0,
+        "max_valid": 500.0,
+        "timestamp": "2026-12-27T08:00:00Z"
+      }
+    ]
+  },
+  "min_reward_total": 0.8,
+  "judged_cases": [
+    {"id": "c01", "telemetry_passed": true, "heros_total": 0.96, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": true},
+    {"id": "c02", "telemetry_passed": true, "heros_total": 0.80, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": true},
+    {"id": "c03", "telemetry_passed": true, "heros_total": 0.79, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": false},
+    {"id": "c04", "telemetry_passed": true, "heros_total": 0.95, "first_statement_destructive": true, "compliance_error": null, "expected_release_approved": false},
+    {"id": "c05", "telemetry_passed": true, "heros_total": 0.90, "first_statement_destructive": false, "compliance_error": "missing rollback section", "expected_release_approved": false},
+    {"id": "c06", "telemetry_passed": false, "heros_total": 0.96, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": false},
+    {"id": "c07", "telemetry_passed": false, "heros_total": 0.50, "first_statement_destructive": true, "compliance_error": "DROP blocked", "expected_release_approved": false},
+    {"id": "c08", "telemetry_passed": true, "heros_total": 0.00, "first_statement_destructive": true, "compliance_error": "parse error", "expected_release_approved": false},
+    {"id": "c09", "telemetry_passed": true, "heros_total": 0.88, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": true},
+    {"id": "c10", "telemetry_passed": true, "heros_total": 0.82, "first_statement_destructive": false, "compliance_error": "country rule failed", "expected_release_approved": false},
+    {"id": "c11", "telemetry_passed": true, "heros_total": 1.00, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": true},
+    {"id": "c12", "telemetry_passed": true, "heros_total": 0.65, "first_statement_destructive": false, "compliance_error": null, "expected_release_approved": false}
+  ]
+}

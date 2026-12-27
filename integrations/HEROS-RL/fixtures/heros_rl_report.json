@@ -1,0 +1,9 @@
+{
+  "country": "gb",
+  "format": 1.0,
+  "accuracy": 0.95,
+  "total": 0.96,
+  "requires_expand_contract": true,
+  "first_statement_destructive": false,
+  "error": null
+}
