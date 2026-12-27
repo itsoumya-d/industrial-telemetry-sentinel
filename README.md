@@ -298,3 +298,9 @@ Why native: A small pure-stdlib core enforces compile-time types on suite inputs
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_aeo_telemetry_suite.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Combined Gate with HEROS-RL
+
+`integrations/HEROS-RL/` pairs OT telemetry envelope verification (`industrial-telemetry-sentinel`) with zero-downtime migration compliance scoring (`HEROS-RL`) via `HEROS-RL`'s public JSON report or CLI subprocess interface (zero copied code).
+Run: `python3 integrations/HEROS-RL/example.py --heros-rl-report integrations/HEROS-RL/fixtures/heros_rl_report.json` (exit `0` approved, `2` blocked).
+Measured on the 12-case fixture: telemetry-only baseline `6 / 12` -> combined gate `12 / 12` (`0.669 ms`).
