@@ -147,6 +147,14 @@ from telemetry_sentinel.bounded_ingest_window import (
     WindowStats,
     evaluate_window_suite,
 )
+from telemetry_sentinel.inference_pipeline_gate import (
+    InferenceEvent,
+    InferencePipelineError,
+    InferenceRuntimeSpec,
+    PipelineReadinessReport,
+    evaluate_inference_pipeline,
+    run_inference_pipeline_eval,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -274,4 +282,10 @@ __all__ = [
     "WindowPolicy",
     "WindowStats",
     "evaluate_window_suite",
+    "InferenceEvent",
+    "InferencePipelineError",
+    "InferenceRuntimeSpec",
+    "PipelineReadinessReport",
+    "evaluate_inference_pipeline",
+    "run_inference_pipeline_eval",
 ]

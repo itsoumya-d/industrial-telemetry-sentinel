@@ -304,3 +304,17 @@ Parity: the Rust code and the original give the same answer on all 12 cases of `
 `integrations/HEROS-RL/` pairs OT telemetry envelope verification (`industrial-telemetry-sentinel`) with zero-downtime migration compliance scoring (`HEROS-RL`) via `HEROS-RL`'s public JSON report or CLI subprocess interface (zero copied code).
 Run: `python3 integrations/HEROS-RL/example.py --heros-rl-report integrations/HEROS-RL/fixtures/heros_rl_report.json` (exit `0` approved, `2` blocked).
 Measured on the 12-case fixture: telemetry-only baseline `6 / 12` -> combined gate `12 / 12` (`0.669 ms`).
+
+## Inference Pipeline Readiness & KV-Cache Telemetry Gate
+
+`telemetry_sentinel.inference_pipeline_gate` validates container/runtime readiness before moving model prototypes into industrial production: checking `model_weights_mb + kv_cache_mb_per_seq * max_batch_size` memory headroom, bounded queue capacity, p95 latency and throughput SLOs, silent devices, late readings, garbage/non-finite telemetry, and runtime health probe failures with actionable operator alerts and order-invariant SHA-256 manifest digests.
+
+```bash
+PYTHONPATH=src python3 -m telemetry_sentinel.inference_pipeline_gate --eval
+PYTHONPATH=src pytest -v tests/test_inference_pipeline_gate.py
+```
+
+Measured across the 12-case failure suite (`run_inference_pipeline_eval`): weight-only sizing check **`2 / 12`** -> `evaluate_inference_pipeline` **`12 / 12`** (`7/7` tests passing; exact event conservation `events_in == accepted_count + rejected_count`).
+
+### Limits
+- Validates caller-supplied runtime specs, batch telemetry events, and injected `probe` callbacks in memory; does not launch GPU containers, scrape live Kubernetes metrics, or execute CUDA/vLLM inference kernels directly.
