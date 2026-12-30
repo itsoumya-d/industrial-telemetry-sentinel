@@ -340,3 +340,17 @@ Measured across the 12-case failure suite (`run_inference_pipeline_eval`): weigh
 
 ### Limits
 - Validates caller-supplied runtime specs, batch telemetry events, and injected `probe` callbacks in memory; does not launch GPU containers, scrape live Kubernetes metrics, or execute CUDA/vLLM inference kernels directly.
+
+## Content-Addressed Simulation Workflow DAG
+
+`telemetry_sentinel.simulation_workflow` (`SimulationWorkflowRunner`, `WorkflowNode`, `WorkflowPolicy`, `compute_run_key`) schedules typed simulation DAGs in deterministic topological order with content-addressed SHA-256 caching, hard queue caps (`max_queue_size`), upstream failure isolation (`BLOCKED_UPSTREAM`), silent/late/garbage run triage, actionable remediation strings, and a JSON `to_agent_summary()` manifest.
+
+```bash
+PYTHONPATH=src python3 -m telemetry_sentinel.simulation_workflow --eval
+PYTHONPATH=src pytest -v tests/test_simulation_workflow.py
+```
+
+Measured on the 12-case failure suite (`evaluate_workflow_suite`): unguarded baseline **`3 / 12`** -> `SimulationWorkflowRunner` **`12 / 12`** (`conservation_ok: true`, `0.205 ms`, `6/6` tests passing).
+
+### Limits
+- Runs synchronous in-process Python callables with an in-memory cache dictionary; does not distribute workers across cluster queues or persist artifacts to cloud object storage.
