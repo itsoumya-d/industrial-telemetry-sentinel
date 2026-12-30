@@ -1,6 +1,28 @@
 # Industrial Telemetry Sentinel
 
-Operational technology (OT) telemetry quality validator, hysteresis/chatter-suppressed alarm engine, and Overall Equipment Effectiveness (OEE) downtime analytics library in Python.
+[![CI](https://github.com/itsoumya-d/industrial-telemetry-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/itsoumya-d/industrial-telemetry-sentinel/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![Rust](https://img.shields.io/badge/rust-native%20core-orange)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+**What it does:** Operational technology (OT) telemetry quality validator, hysteresis/chatter-suppressed alarm engine, OEE downtime analytics, bounded-memory watermarked ingest window, AI inference/schema readiness gates, and a Rust native gate core (`rust/evaluate_aeo_telemetry_suite`).
+
+**Numbers it moves (verified locally & CI run [`52497212673`](https://github.com/itsoumya-d/industrial-telemetry-sentinel/actions/runs/52497212673)):**
+- **Test suites:** **`113 passed`** in `10.86s` (`python3 -m pytest -q`) + **`8 passed`** in Rust (`1` parity over `12` fixtures + `7` unit tests)
+- **Inference pipeline gate:** weight-only sizing **`2/12` -> `12/12`** failure cases
+- **AI platform monitor:** latency/error-only baseline **`4/12` -> `12/12`** monitoring & schema cases (`0.027 ms`)
+- **Bounded ingest window:** **`0/10` -> `10/10`** failure cases with exact count conservation (`0.352 ms`)
+- **Lineage & observability:** **`24/24`** contract cases (`0.518 ms`)
+
+**How to run it:**
+
+```bash
+python3 -m pip install -e ".[dev]"
+pytest -v
+(cd rust && cargo test --all)
+```
+
+---
 
 ## Problem
 
