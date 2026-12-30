@@ -155,6 +155,17 @@ from telemetry_sentinel.inference_pipeline_gate import (
     evaluate_inference_pipeline,
     run_inference_pipeline_eval,
 )
+from telemetry_sentinel.simulation_workflow import (
+    NodeOutcome,
+    NodeStatus,
+    SimulationWorkflowRunner,
+    WorkflowConfigError,
+    WorkflowNode,
+    WorkflowPolicy,
+    WorkflowReport,
+    compute_run_key,
+    evaluate_workflow_suite,
+)
 
 __all__ = [
     "AlarmEvent",
@@ -288,4 +299,13 @@ __all__ = [
     "PipelineReadinessReport",
     "evaluate_inference_pipeline",
     "run_inference_pipeline_eval",
+    "NodeOutcome",
+    "NodeStatus",
+    "SimulationWorkflowRunner",
+    "WorkflowConfigError",
+    "WorkflowNode",
+    "WorkflowPolicy",
+    "WorkflowReport",
+    "compute_run_key",
+    "evaluate_workflow_suite",
 ]
